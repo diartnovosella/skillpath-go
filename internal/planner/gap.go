@@ -34,6 +34,12 @@ func (a *Adjustments) Remove(id int) {
 	}
 }
 
+// Clear takes id off both lists, restoring the computed gap for it.
+func (a *Adjustments) Clear(id int) {
+	a.Added = slices.DeleteFunc(a.Added, func(x int) bool { return x == id })
+	a.Removed = slices.DeleteFunc(a.Removed, func(x int) bool { return x == id })
+}
+
 // Reason says why a skill is in the gap.
 type Reason string
 

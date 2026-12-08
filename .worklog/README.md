@@ -139,6 +139,18 @@ The first command should list the commits for that decision. The second should s
 - **Commits:** see `git log --grep="Decision: D8"`
 - **Looking back:**
 
+### D9. A service layer; LLM calls run outside the store lock and their notes are cached
+
+- **When:** day 1
+- **Area:** architecture, performance
+- **Context:** each change (skill, goal, gap edit, completed step) must replan and may need an LLM note. LLM calls take seconds; page views should not.
+- **Options considered:** call the agent from handlers on every page view; call it inside `store.Update`; plan inside the lock, then run the LLM calls afterwards and save their notes in a second `Update`.
+- **Choice:** `internal/service` holds the use cases. Mutations plan and save under the lock (with a rule-based explanation as placeholder), then the change explanation and the next-step coaching note run in parallel (`sync.WaitGroup.Go`) and are stored on the profile. Pages only read stored notes.
+- **Why:** no lock is held during network calls, pages render instantly, and the LLM is called only when something changed. Trade-off: a mutating request waits for the LLM (bounded by `LLM_TIMEOUT`).
+- **Agent's role:** the agent proposed the two-phase update and the parallel calls; covered by service tests with and without a fake LLM.
+- **Commits:** see `git log --grep="Decision: D9"`
+- **Looking back:**
+
 ## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

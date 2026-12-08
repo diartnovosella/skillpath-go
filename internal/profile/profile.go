@@ -57,6 +57,7 @@ type Profile struct {
 	YearsExperience int                 `json:"years_experience"`
 	Skills          []SkillLevel        `json:"skills"`
 	Goal            *goal.Goal          `json:"goal,omitempty"`
+	GoalNote        *Note               `json:"goal_note,omitempty"` // how a project goal was mapped to skills
 	Adjust          planner.Adjustments `json:"adjust"`
 	Path            planner.Path        `json:"path,omitempty"`
 	Coach           *Coach              `json:"coach,omitempty"`

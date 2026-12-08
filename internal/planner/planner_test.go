@@ -182,6 +182,11 @@ func TestAdjustments(t *testing.T) {
 	if !slices.Equal(a.Added, []int{2}) || !slices.Equal(a.Removed, []int{1}) {
 		t.Fatalf("after Add(2): %+v", a)
 	}
+	a.Clear(2)
+	a.Clear(1)
+	if len(a.Added) != 0 || len(a.Removed) != 0 {
+		t.Fatalf("after Clear: %+v", a)
+	}
 }
 
 func TestEstimateHours(t *testing.T) {
