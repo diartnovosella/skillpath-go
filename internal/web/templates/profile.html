@@ -1,0 +1,95 @@
+{{define "content"}}
+{{$p := .Profile}}
+{{if eq .Notice "drafted"}}{{with $p.Draft}}
+<section class="msg msg-info">
+  <p><strong>Profile drafted.</strong> {{.Text}}</p>
+  {{template "badge" .}}
+</section>
+{{end}}{{end}}
+
+<div class="split">
+<section class="panel">
+  <h2>About you</h2>
+  <form method="post" action="/profiles/{{$p.ID}}/details" class="row">
+    <label>Name <input name="name" value="{{$p.Name}}" maxlength="80" required></label>
+    <label>Years of experience <input name="years" type="number" min="0" max="60" value="{{$p.YearsExperience}}"></label>
+    <button class="secondary">Save</button>
+  </form>
+  {{with $p.Bio}}<blockquote class="bio">{{.}}</blockquote>{{end}}
+  {{with $p.Draft}}<p class="small">Drafted from this text. {{template "badge" .}}</p>{{end}}
+</section>
+
+<section class="panel panel-primary">
+  <h2>Goal</h2>
+  <p class="goal-now">{{goalText $p.Goal}}</p>
+  {{with $p.GoalNote}}<p class="small">{{.Text}}</p>{{template "badge" .}}{{end}}
+
+  <form method="post" action="/profiles/{{$p.ID}}/goal" class="row">
+    <input type="hidden" name="kind" value="role">
+    <label>A role
+      <select name="role_id">{{range .Data.Roles}}<option value="{{.ID}}" {{if and $p.Goal (eq $p.Goal.RoleID .ID)}}selected{{end}}>{{.Name}}</option>{{end}}</select>
+    </label>
+    <button class="secondary">Set role goal</button>
+  </form>
+  <form method="post" action="/profiles/{{$p.ID}}/goal" class="row">
+    <input type="hidden" name="kind" value="stack">
+    <label>A new stack
+      <select name="skill_id">{{range .Data.Skills}}<option value="{{.ID}}" {{if and $p.Goal (eq $p.Goal.SkillID .ID)}}selected{{end}}>{{.Name}}</option>{{end}}</select>
+    </label>
+    <button class="secondary">Set stack goal</button>
+  </form>
+  <form method="post" action="/profiles/{{$p.ID}}/goal" class="row">
+    <input type="hidden" name="kind" value="project">
+    <label class="grow">A project
+      <input name="text" maxlength="1000" placeholder="A booking app with a React front end and a Go API on PostgreSQL" value="{{if $p.Goal}}{{$p.Goal.Text}}{{end}}">
+    </label>
+    <button class="secondary">Set project goal</button>
+  </form>
+</section>
+</div>
+
+<section class="panel">
+  <h2>Your skills</h2>
+  {{with $p.Skills}}
+  <table>
+    <thead><tr><th scope="col">Skill</th><th scope="col">Level</th><th scope="col">Years</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody>
+    {{range .}}
+      {{$sk := .}}
+      <tr>
+        <td>{{skillName .SkillID}}</td>
+        <td colspan="2">
+          <form method="post" action="/profiles/{{$p.ID}}/skills" class="inline">
+            <input type="hidden" name="skill_id" value="{{.SkillID}}">
+            <select name="level" aria-label="Level for {{skillName .SkillID}}">{{range levels}}<option value="{{.}}" {{if eq . $sk.Level}}selected{{end}}>{{.}}</option>{{end}}</select>
+            <input name="years" type="number" min="0" max="60" value="{{.Years}}" aria-label="Years with {{skillName .SkillID}}">
+            <button class="ghost">Update</button>
+          </form>
+        </td>
+        <td>
+          <form method="post" action="/profiles/{{$p.ID}}/skills/{{.SkillID}}/remove" class="inline">
+            <button class="ghost danger">Remove</button>
+          </form>
+        </td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="muted">No skills yet. Add the ones you know below.</p>
+  {{end}}
+
+  <form method="post" action="/profiles/{{$p.ID}}/skills" class="row add">
+    <label>Skill
+      <select name="skill_id">{{range .Data.Skills}}<option value="{{.ID}}">{{.Name}}</option>{{end}}</select>
+    </label>
+    <label>Level
+      <select name="level">{{range levels}}<option value="{{.}}" {{if eq .String "intermediate"}}selected{{end}}>{{.}}</option>{{end}}</select>
+    </label>
+    <label>Years <input name="years" type="number" min="0" max="60" value="1"></label>
+    <button>Add skill</button>
+  </form>
+</section>
+
+<p class="next-link"><a href="/profiles/{{$p.ID}}/gap">See what is missing for your goal</a></p>
+{{end}}

@@ -1,0 +1,56 @@
+{{define "content"}}
+{{$p := .Profile}}
+<section>
+  <h1>Missing for: {{goalText $p.Goal}}</h1>
+  {{if not $p.Goal}}
+  <p class="msg msg-info">Set a goal on the <a href="/profiles/{{$p.ID}}">profile page</a> to see your gap. You can still add skills by hand below.</p>
+  {{end}}
+  <p class="hint">Skills come from the goal. A skill's parent in the graph is its prerequisite, and a skill you know counts as knowing its parents up to intermediate.</p>
+</section>
+
+<section class="panel">
+  {{with .Data.Gap}}
+  <table>
+    <thead><tr><th scope="col">Skill</th><th scope="col">You have</th><th scope="col">Needed</th><th scope="col">Why</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody>
+    {{range .}}
+      <tr>
+        <td>{{.Name}}</td>
+        <td>{{.Have}}</td>
+        <td>{{.Want}}</td>
+        <td><span class="reason reason-{{.Reason}}">{{.Reason}}</span></td>
+        <td>
+          <form method="post" action="/profiles/{{$p.ID}}/gap/{{.SkillID}}/remove" class="inline">
+            <button class="ghost danger">Remove from gap</button>
+          </form>
+        </td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="muted">Nothing is missing. Add a skill you want to learn anyway, or pick a bigger goal.</p>
+  {{end}}
+
+  <form method="post" action="/profiles/{{$p.ID}}/gap/add" class="row add">
+    <label>Add a skill to learn
+      <select name="skill_id">{{range .Data.Skills}}<option value="{{.ID}}">{{.Name}}</option>{{end}}</select>
+    </label>
+    <button>Add to gap</button>
+  </form>
+</section>
+
+{{if or .Data.Added .Data.Removed}}
+<section class="panel">
+  <h2>Your edits to the gap</h2>
+  <ul class="edits">
+    {{range .Data.Added}}<li>Added {{skillName .}}
+      <form method="post" action="/profiles/{{$p.ID}}/gap/{{.}}/restore" class="inline"><button class="ghost">Undo</button></form></li>{{end}}
+    {{range .Data.Removed}}<li>Removed {{skillName .}}
+      <form method="post" action="/profiles/{{$p.ID}}/gap/{{.}}/restore" class="inline"><button class="ghost">Undo</button></form></li>{{end}}
+  </ul>
+</section>
+{{end}}
+
+<p class="next-link"><a href="/profiles/{{$p.ID}}/path">See your learning path</a></p>
+{{end}}

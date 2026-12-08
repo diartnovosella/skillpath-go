@@ -1,0 +1,63 @@
+{{define "content"}}
+{{$p := .Profile}}
+{{$d := .Data}}
+<h1>Route to: {{goalText $p.Goal}}</h1>
+
+<div class="path-layout">
+  <section aria-label="Learning path">
+    {{with $d.Path}}
+    <ol class="route">
+      {{range $i, $s := .}}
+      {{$isNext := and $d.Next (eq $d.Next.SkillID $s.SkillID)}}
+      <li class="stop stop-{{$s.Status}}{{if $isNext}} stop-next{{end}}">
+        <span class="dot" aria-hidden="true">{{if eq $s.Status "done"}}✓{{else}}{{inc $i}}{{end}}</span>
+        <div class="stop-body">
+          <h3>{{$s.Name}}</h3>
+          <p>{{$s.From}} to {{$s.To}}, about {{$s.Hours}} h <span class="reason reason-{{$s.Reason}}">{{$s.Reason}}</span></p>
+          {{if eq $s.Status "done"}}<p class="small">Done</p>{{else}}
+          <form method="post" action="/profiles/{{$p.ID}}/path/{{$s.SkillID}}/done" class="inline">
+            <button class="{{if $isNext}}{{else}}ghost{{end}}">Mark done</button>
+          </form>
+          {{end}}
+        </div>
+      </li>
+      {{end}}
+    </ol>
+    {{else}}
+    <p class="muted">No path yet. Set a goal on the <a href="/profiles/{{$p.ID}}">profile page</a>, or add skills on the <a href="/profiles/{{$p.ID}}/gap">gap page</a>.</p>
+    {{end}}
+  </section>
+
+  <aside class="now">
+    {{with $d.Done}}
+    <p class="msg msg-ok" role="status">Step done: {{.Name}} is now {{.To}} on your profile.</p>
+    {{end}}
+
+    {{with $d.Path}}
+    <div class="progress">
+      <p><strong>{{$d.Progress.Done}} of {{$d.Progress.Total}}</strong> steps done, about {{$d.Progress.HoursLeft}} h to go</p>
+      <div class="bar" role="progressbar" aria-valuenow="{{$d.Progress.Percent}}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{$d.Progress.Percent}}%"></span></div>
+    </div>
+    {{end}}
+
+    {{with $d.Next}}
+    <section class="panel panel-primary">
+      <h2>Next: {{.Name}}</h2>
+      {{with $p.Coach}}{{if eq .SkillID $d.Next.SkillID}}
+        <p>{{.Text}}</p>
+        {{template "badge" .Note}}
+      {{end}}{{end}}
+    </section>
+    {{else}}{{if $d.Path}}
+    <section class="panel panel-primary"><h2>Route complete</h2><p>Every step is done. Pick a new goal to keep going.</p></section>
+    {{end}}{{end}}
+
+    {{if not .Changed}}{{with $p.LastChange}}
+    <details class="last-change">
+      <summary>Last path change, {{since .At}}</summary>
+      {{template "change" .}}
+    </details>
+    {{end}}{{end}}
+  </aside>
+</div>
+{{end}}

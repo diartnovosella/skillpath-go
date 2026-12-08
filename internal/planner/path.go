@@ -86,9 +86,10 @@ func (p Path) Next() (Step, bool) {
 
 // Progress summarises the path.
 type Progress struct {
-	Done, Total int
-	HoursLeft   int
-	Percent     int
+	Done      int `json:"done"`
+	Total     int `json:"total"`
+	HoursLeft int `json:"hours_left"`
+	Percent   int `json:"percent"`
 }
 
 // Progress counts done steps and remaining hours.

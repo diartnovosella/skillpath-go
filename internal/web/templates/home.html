@@ -1,0 +1,50 @@
+{{define "content"}}
+<section class="hero">
+  <h1>Map your route from the stack you know to the one you want.</h1>
+  <p class="lead">Tell skillpath what you know and where you are heading. It finds the skills you are missing, puts them in learning order and keeps track as you go.</p>
+</section>
+
+<div class="split">
+  <section class="panel panel-primary">
+    <h2>Describe yourself</h2>
+    <p class="hint">An LLM reads your text and drafts your skills, levels and goal. Without it, skill names are matched by rules.</p>
+    <form method="post" action="/profiles/draft" class="stack">
+      <label>Name <input name="name" maxlength="80" placeholder="Sam"></label>
+      <label>About you
+        <textarea name="bio" rows="5" required maxlength="4000" placeholder="Eight years of PHP and Laravel, MySQL in production, Docker for local dev, some Vue.js."></textarea>
+      </label>
+      <label>Your goal
+        <textarea name="goal" rows="2" maxlength="1000" placeholder="Become a Go backend developer"></textarea>
+      </label>
+      <button>Draft my profile</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Start from scratch</h2>
+    <p class="hint">Add skills and a goal by hand.</p>
+    <form method="post" action="/profiles" class="stack">
+      <label>Name <input name="name" maxlength="80" placeholder="Sam"></label>
+      <label>Years of experience <input name="years" type="number" min="0" max="60" value="0"></label>
+      <button class="secondary">Create empty profile</button>
+    </form>
+  </section>
+</div>
+
+<section>
+  <h2>Profiles</h2>
+  {{with .Data}}
+  <ul class="profiles">
+    {{range .}}
+    <li>
+      <a href="/profiles/{{.ID}}/path">{{.Name}}</a>
+      <span>{{goalText .Goal}}</span>
+      {{with .Path.Progress}}<span class="muted">{{.Done}} of {{.Total}} steps done</span>{{end}}
+    </li>
+    {{end}}
+  </ul>
+  {{else}}
+  <p class="muted">No profiles yet. Describe yourself above to create the first one.</p>
+  {{end}}
+</section>
+{{end}}

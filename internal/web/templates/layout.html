@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">skillpath</a>
+  <div class="llm {{if .LLM.OK}}llm-on{{else}}llm-off{{end}}">
+    {{if .LLM.OK}}
+      <span>AI on: {{.LLM.Model}}</span>
+    {{else}}
+      <span>AI off ({{.LLM.Reason}}). Rule-based fallback in use.</span>
+    {{end}}
+    <form method="post" action="/llm/force-fail">
+      <input type="hidden" name="back" value="{{.Path}}">
+      {{if .LLM.Forced}}
+        <input type="hidden" name="on" value="0">
+        <button class="ghost">Turn AI back on</button>
+      {{else}}
+        <input type="hidden" name="on" value="1">
+        <button class="ghost" title="Make every LLM call fail, to see the fallback">Simulate LLM failure</button>
+      {{end}}
+    </form>
+  </div>
+</header>
+
+{{with .Profile}}
+<nav class="tabs" aria-label="Profile sections">
+  <span class="who">{{.Name}}</span>
+  <a href="/profiles/{{.ID}}" {{if eq $.Tab "profile"}}aria-current="page"{{end}}>Profile and goal</a>
+  <a href="/profiles/{{.ID}}/gap" {{if eq $.Tab "gap"}}aria-current="page"{{end}}>Gap</a>
+  <a href="/profiles/{{.ID}}/path" {{if eq $.Tab "path"}}aria-current="page"{{end}}>Learning path</a>
+</nav>
+{{end}}
+
+<main>
+  {{with .Error}}<p class="msg msg-error" role="alert">{{.}}</p>{{end}}
+  {{if and .Changed .Profile}}{{with .Profile.LastChange}}{{template "change" .}}{{end}}{{end}}
+  {{template "content" .}}
+</main>
+</body>
+</html>
+
+{{define "badge"}}{{if isLLM .}}<span class="badge badge-ai">Written by AI</span>{{else}}<span class="badge badge-rule">Rule-based fallback{{with .Reason}}: {{.}}{{end}}</span>{{end}}{{end}}
+
+{{define "change"}}
+<section class="change" aria-live="polite">
+  <h2>Your path changed</h2>
+  <p class="cause">{{.Cause}}.</p>
+  <p>{{.Explanation.Text}}</p>
+  {{template "badge" .Explanation}}
+  <dl class="diff">
+    {{with .Diff.Added}}<div><dt>Added</dt><dd>{{range $i, $s := .}}{{if $i}}, {{end}}{{$s.Name}}{{end}}</dd></div>{{end}}
+    {{with .Diff.Removed}}<div><dt>Removed</dt><dd>{{range $i, $s := .}}{{if $i}}, {{end}}{{$s.Name}}{{end}}</dd></div>{{end}}
+    <div><dt>Completed steps kept</dt><dd>{{.Diff.KeptDone}}</dd></div>
+    <div><dt>Next step</dt><dd>{{with .Diff.Next}}{{.Name}}{{else}}none, you are done{{end}}{{with .Diff.PrevNext}} (was {{.Name}}){{end}}</dd></div>
+  </dl>
+</section>
+{{end}}

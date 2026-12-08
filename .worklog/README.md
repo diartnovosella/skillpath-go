@@ -151,6 +151,30 @@ The first command should list the commits for that decision. The second should s
 - **Commits:** see `git log --grep="Decision: D9"`
 - **Looking back:**
 
+### D10. UI mechanics: Post/Redirect/Get, stdlib CSRF protection, the AI badge and a failure switch
+
+- **When:** day 1
+- **Area:** interface
+- **Context:** the demo must show each capability and the LLM fallback in under 3 minutes, without JavaScript.
+- **Options considered:** HTMX or a small SPA; plain forms with redirects; a separate "fallback demo" page.
+- **Choice:** plain forms, every POST answers `303 See Other` (no double submits); validation errors come back as a message on the same page. Go 1.22 route patterns (`POST /profiles/{id}/path/{skill}/done`). `http.NewCrossOriginProtection` (Go 1.25) rejects cross-site posts. Every generated text shows a badge: "Written by AI" or "Rule-based fallback: <reason>". The header shows the LLM status and a "Simulate LLM failure" button. The path is drawn as a route line with stops. A read-only JSON API (`/api/skills`, `/api/roles`, `/api/profiles/{id}`) mirrors the data.
+- **Why:** no JS toolchain and the whole flow is testable with `httptest`; the badge and switch make the agent feature and its failure path visible in the video. Trade-off: full page reloads.
+- **Agent's role:** the agent designed the pages and styling and wrote handler tests for every route, including the open-redirect check on the switch.
+- **Commits:** see `git log --grep="Decision: D10"`
+- **Looking back:**
+
+### D11. Testing: table-driven unit tests, fakes at the interfaces, real store in temp dirs
+
+- **When:** day 1 (rules in AGENTS.md from the first commit)
+- **Area:** testing
+- **Context:** the code must be trustworthy without a real API key, and the failure paths matter as much as the happy path.
+- **Options considered:** a mocking library; integration tests against the real API; table-driven tests with hand-written fakes.
+- **Choice:** stdlib `testing` only. Table-driven tests for graph, planner, goals and store; the LLM client against `httptest` servers (429 retry, 5xx, 4xx, refusal, truncation, timeout); the agent with a `CompleterFunc` fake (success, bad JSON, made-up ids, timeout, API error, no key, forced failure); service and handlers end to end on a temp-dir store.
+- **Why:** fast (`go test ./...` in about a second), no network, no extra modules, and every fallback branch is exercised. Trade-off: no test proves the real API accepts our request shape; that is checked by hand with a key.
+- **Agent's role:** the agent wrote the tests with each package; I asked for every failure mode in the brief to have its own case.
+- **Commits:** see `git log --grep="Decision: D11"`
+- **Looking back:**
+
 ## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
