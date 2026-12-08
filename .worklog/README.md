@@ -79,6 +79,18 @@ The first command should list the commits for that decision. The second should s
 - **Commits:** see `git log --grep="Decision: D3"`
 - **Looking back:**
 
+### D4. Path order and replanning that never loses progress
+
+- **When:** day 1
+- **Area:** domain
+- **Context:** the path must be ordered, and the progress check must say what happens when the goal, the profile or the gap changes.
+- **Options considered:** sort by depth only; full topological sort with a priority queue; "prerequisites first, then goal order" from one depth-first walk; rebuild the path from scratch on every change.
+- **Choice:** one walk over the goal targets (then user-added skills) that emits missing ancestors before each skill. Replanning merges the new path into the old one: done steps stay done (or stay as history), and a `Diff` lists added and removed steps and the old and new next step. Completing a step raises the profile level for that skill.
+- **Why:** the order follows the goal the user set and is always prerequisite-safe; the diff gives the progress check something concrete to show and explain. Hours are a simple estimate (12 h per level for root skills, 8 h for others, less for 5+ and 10+ years of experience).
+- **Agent's role:** the agent wrote the planner as pure functions with table-driven tests first; I checked the replan cases (new goal, completed skill dropping out of the gap, empty path).
+- **Commits:** see `git log --grep="Decision: D4"`
+- **Looking back:**
+
 ## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
