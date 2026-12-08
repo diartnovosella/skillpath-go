@@ -99,25 +99,3 @@ internal/web/      handlers, templates, CSS, JSON API
 
 Decisions and their reasons are in [.worklog/README.md](.worklog/README.md).
 Agent instructions are in [AGENTS.md](AGENTS.md).
-
-## Demo script (under 3 minutes)
-
-1. **Profile (agent on).** Start page, "Describe yourself": *"Eight years of
-   PHP and Laravel, MySQL in production, Docker for local dev, some Vue.js."*,
-   goal *"Become a Go backend developer"*. Draft my profile: skills with
-   levels and years, goal set, badge **Written by AI**.
-2. **Profile edit.** Add Git at advanced; the path updates.
-3. **Gap.** Gap tab: missing skills with reasons (PostgreSQL needs no SQL
-   step because MySQL implies it). Remove Redis, add GraphQL; the change
-   summary appears.
-4. **Path.** Learning path tab: the route, the next step and its AI coaching
-   note. Mark Golang done: "Step done", progress bar moves, next step and a
-   new note.
-5. **Path change.** Profile tab, set a project goal: *"A booking app with a
-   React front end and a Go API on PostgreSQL"*. The gap page shows "Your
-   path changed": added and removed steps, Golang still done, an AI
-   explanation.
-6. **Failure.** Click **Simulate LLM failure**. Mark the next step done: the
-   coaching note now shows **Rule-based fallback: LLM switched off (forced
-   failure)**. Draft a new profile: still works by keyword matching. Turn AI
-   back on.
