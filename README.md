@@ -18,7 +18,7 @@ you along the way. Everything keeps working when the LLM does not.
 | Gap analysis | Gap page | Starts from the skill graph in `skills.json`: a skill's parent is its prerequisite, and knowing a skill implies its parents up to intermediate. Lists each missing skill with your level, the level needed and why (goal, prerequisite, added by you). Add or remove skills, and undo your edits. |
 | Learning path | Path page | Missing skills in learning order: prerequisites first, then the goal's order. Each step has a target level and an hour estimate. |
 | Progress check | Path page | "Mark done" raises your level for that skill, shows what comes next and a coaching note. When the goal, your skills or the gap change, the path is replanned: completed steps are kept and a summary lists what was added and removed and how the next step changed. |
-| Agent feature | All pages | The LLM drafts a profile from a bio (levels and years read from your wording), maps a project idea to skills, writes a coaching note for the next step and explains each path change. When the LLM fails, the text comes from rules and carries a **Rule-based fallback: reason** badge. |
+| Agent feature | All pages | The LLM drafts a profile from a bio (levels and years read from your wording), maps a project idea to skills, writes a coaching note for the next step and explains each path change. Every generated text carries a badge: **Written by AI** or **Rule-based fallback: reason**. |
 
 ## Run it locally
 
@@ -105,7 +105,7 @@ Agent instructions are in [AGENTS.md](AGENTS.md).
 1. **Profile (agent on).** Start page, "Describe yourself": *"Eight years of
    PHP and Laravel, MySQL in production, Docker for local dev, some Vue.js."*,
    goal *"Become a Go backend developer"*. Draft my profile: skills with
-   levels and years, goal set.
+   levels and years, goal set, badge **Written by AI**.
 2. **Profile edit.** Add Git at advanced; the path updates.
 3. **Gap.** Gap tab: missing skills with reasons (PostgreSQL needs no SQL
    step because MySQL implies it). Remove Redis, add GraphQL; the change

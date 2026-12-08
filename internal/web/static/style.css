@@ -118,6 +118,8 @@ td { padding: .5rem; border-bottom: 1px solid var(--line); vertical-align: middl
 
 /* the source of every generated note is always visible */
 .badge { display: inline-block; font-size: .8rem; font-weight: 700; padding: .1rem .6rem; border-radius: var(--radius-sm); }
+.badge-ai { background: var(--ai-soft); color: var(--ai); }
+.badge-ai::before { content: "✦ "; }
 .badge-rule { background: var(--next-soft); color: var(--rule); font-weight: 400; }
 
 .msg { padding: .75rem 1rem; border-radius: var(--radius-sm); border-left: 5px solid; background: var(--surface); }
