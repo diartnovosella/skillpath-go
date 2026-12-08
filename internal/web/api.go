@@ -4,9 +4,9 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/diartnovosella/skillpath-go/internal/planner"
-	"github.com/diartnovosella/skillpath-go/internal/profile"
-	"github.com/diartnovosella/skillpath-go/internal/store"
+	"github.com/diartnovosella2/skillpath-go/internal/planner"
+	"github.com/diartnovosella2/skillpath-go/internal/profile"
+	"github.com/diartnovosella2/skillpath-go/internal/store"
 )
 
 func (s *Server) apiSkills(w http.ResponseWriter, r *http.Request) {

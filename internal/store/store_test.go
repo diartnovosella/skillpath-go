@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/diartnovosella/skillpath-go/internal/planner"
-	"github.com/diartnovosella/skillpath-go/internal/profile"
-	"github.com/diartnovosella/skillpath-go/internal/store"
+	"github.com/diartnovosella2/skillpath-go/internal/planner"
+	"github.com/diartnovosella2/skillpath-go/internal/profile"
+	"github.com/diartnovosella2/skillpath-go/internal/store"
 )
 
 func open(t *testing.T) (*store.File, string) {

@@ -19,10 +19,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/diartnovosella/skillpath-go/internal/goal"
-	"github.com/diartnovosella/skillpath-go/internal/graph"
-	"github.com/diartnovosella/skillpath-go/internal/llm"
-	"github.com/diartnovosella/skillpath-go/internal/profile"
+	"github.com/diartnovosella2/skillpath-go/internal/goal"
+	"github.com/diartnovosella2/skillpath-go/internal/graph"
+	"github.com/diartnovosella2/skillpath-go/internal/llm"
+	"github.com/diartnovosella2/skillpath-go/internal/profile"
 )
 
 // Completer is the one LLM call the agent needs. *llm.Client implements it;

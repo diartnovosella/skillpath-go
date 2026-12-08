@@ -13,12 +13,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/diartnovosella/skillpath-go/internal/agent"
-	"github.com/diartnovosella/skillpath-go/internal/goal"
-	"github.com/diartnovosella/skillpath-go/internal/graph"
-	"github.com/diartnovosella/skillpath-go/internal/planner"
-	"github.com/diartnovosella/skillpath-go/internal/profile"
-	"github.com/diartnovosella/skillpath-go/internal/store"
+	"github.com/diartnovosella2/skillpath-go/internal/agent"
+	"github.com/diartnovosella2/skillpath-go/internal/goal"
+	"github.com/diartnovosella2/skillpath-go/internal/graph"
+	"github.com/diartnovosella2/skillpath-go/internal/planner"
+	"github.com/diartnovosella2/skillpath-go/internal/profile"
+	"github.com/diartnovosella2/skillpath-go/internal/store"
 )
 
 // ErrInvalid wraps every validation error, so callers can map it to a 400.

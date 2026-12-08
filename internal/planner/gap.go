@@ -3,7 +3,7 @@ package planner
 import (
 	"slices"
 
-	"github.com/diartnovosella/skillpath-go/internal/graph"
+	"github.com/diartnovosella2/skillpath-go/internal/graph"
 )
 
 // Target is a skill a goal asks for, at a level.

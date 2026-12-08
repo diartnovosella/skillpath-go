@@ -3,7 +3,7 @@ package profile
 import (
 	"testing"
 
-	"github.com/diartnovosella/skillpath-go/internal/planner"
+	"github.com/diartnovosella2/skillpath-go/internal/planner"
 )
 
 func TestSkillEdits(t *testing.T) {

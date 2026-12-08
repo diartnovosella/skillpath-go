@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/diartnovosella/skillpath-go/internal/llm"
+	"github.com/diartnovosella2/skillpath-go/internal/llm"
 )
 
 const okBody = `{"content":[{"type":"thinking","thinking":""},{"type":"text","text":" hello "}],"stop_reason":"end_turn"}`

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/diartnovosella/skillpath-go/internal/graph"
+	"github.com/diartnovosella2/skillpath-go/internal/graph"
 )
 
 // Test graph:

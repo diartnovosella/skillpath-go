@@ -12,8 +12,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/diartnovosella/skillpath-go/internal/graph"
-	"github.com/diartnovosella/skillpath-go/internal/planner"
+	"github.com/diartnovosella2/skillpath-go/internal/graph"
+	"github.com/diartnovosella2/skillpath-go/internal/planner"
 )
 
 // Kind is the type of goal.

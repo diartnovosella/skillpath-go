@@ -7,8 +7,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/diartnovosella/skillpath-go/internal/goal"
-	"github.com/diartnovosella/skillpath-go/internal/planner"
+	"github.com/diartnovosella2/skillpath-go/internal/goal"
+	"github.com/diartnovosella2/skillpath-go/internal/planner"
 )
 
 // SkillLevel is a skill the learner already has.
