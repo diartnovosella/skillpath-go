@@ -127,6 +127,18 @@ The first command should list the commits for that decision. The second should s
 - **Commits:** see `git log --grep="Decision: D7"`
 - **Looking back:**
 
+### D8. Every agent feature returns a result plus its source; rules take over on any failure
+
+- **When:** day 1
+- **Area:** agent feature, reliability
+- **Context:** judges score how the agent behaves when an LLM call fails; the app must also run with no API key.
+- **Options considered:** show an error and let the user retry; hide the agent feature when the LLM is down; deterministic fallback for every feature with a visible label.
+- **Choice:** four features (draft a profile from a bio, map a project to skills, coach the next step, explain a path change). Each returns its result and a `profile.Note{Source: llm|fallback, Reason}`. Fallbacks: keyword matching + regex for drafts and projects, templates for coaching and change explanations. LLM output is untrusted: JSON is schema-constrained, then every skill and role id is checked; made-up ids are dropped, and an answer with only made-up ids is rejected. A force-fail switch (`LLM_FORCE_FAIL=1` or a UI toggle) drives the failure path in the demo.
+- **Why:** the core features never depend on the LLM; the LLM makes them better (levels read from wording, project mapping, personal advice). The UI badge makes the difference visible. Trade-off: the fallback output is plainer, and partially valid LLM answers are kept rather than retried.
+- **Agent's role:** my brief set the policy (source + reason, fallback on timeout, HTTP error, bad JSON, invalid ids, missing key, a way to force failure); the agent wrote the prompts, schemas and table-driven tests with a fake `Completer` for each failure.
+- **Commits:** see `git log --grep="Decision: D8"`
+- **Looking back:**
+
 ## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
