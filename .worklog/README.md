@@ -91,6 +91,30 @@ The first command should list the commits for that decision. The second should s
 - **Commits:** see `git log --grep="Decision: D4"`
 - **Looking back:**
 
+### D5. Three goal kinds from one embedded role catalog
+
+- **When:** day 1
+- **Area:** domain, data
+- **Context:** a goal can be a role, a project or a new stack, but `skills.json` has no roles.
+- **Options considered:** let the LLM invent role requirements on the fly; a fixed role catalog in code; an embedded `goals.json` validated against the graph at start-up.
+- **Choice:** `goals.json` (5 roles, each a list of skill + level) embedded with `go:embed`. A stack goal is any skill in the graph (target: advanced). A project goal is free text mapped to skills (by the agent, or by keyword match).
+- **Why:** role requirements stay reviewable data, the app refuses to start on a typo'd skill id, and the gap is deterministic for the same goal. Trade-off: only five roles.
+- **Agent's role:** the agent drafted the roles from the 100 skills in the graph; I picked which roles to include.
+- **Commits:** see `git log --grep="Decision: D5"`
+- **Looking back:**
+
+### D6. JSON file behind a `Store` interface instead of a database
+
+- **When:** day 1
+- **Area:** data, architecture
+- **Context:** profiles, goals and paths must survive restarts; setup must stay `go run` simple.
+- **Options considered:** SQLite (cgo `mattn/go-sqlite3` or pure-Go `modernc.org/sqlite`); PostgreSQL in Docker; in-memory only; one JSON file.
+- **Choice:** a `store.Store` interface with a JSON-file implementation: all profiles in memory behind a mutex, each write goes to a temp file, is synced, then renamed over the old one. `Update(id, fn)` does read-modify-write under the lock.
+- **Why:** no cgo, no extra module, no container; atomic rename means no torn files. `Update` prevents lost updates. Trade-off: the whole file is rewritten on every change, fine for a demo, not for many users. A SQL store could implement the same interface later.
+- **Agent's role:** the agent proposed SQLite first; I steered to stdlib-only and asked for the concurrency test.
+- **Commits:** see `git log --grep="Decision: D6"`
+- **Looking back:**
+
 ## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

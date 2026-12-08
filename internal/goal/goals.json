@@ -1,0 +1,73 @@
+[
+  {
+    "id": "go-backend",
+    "name": "Go backend developer",
+    "description": "Builds and runs HTTP services in Go with a relational database, containers and CI.",
+    "skills": [
+      {"skill_id": 52, "level": "advanced"},
+      {"skill_id": 377, "level": "intermediate"},
+      {"skill_id": 14, "level": "intermediate"},
+      {"skill_id": 13, "level": "intermediate"},
+      {"skill_id": 233, "level": "intermediate"},
+      {"skill_id": 1183, "level": "beginner"},
+      {"skill_id": 71, "level": "beginner"},
+      {"skill_id": 19, "level": "beginner"}
+    ]
+  },
+  {
+    "id": "fullstack-ts",
+    "name": "Full-stack TypeScript developer",
+    "description": "Ships web apps end to end with TypeScript, React, Node.js and PostgreSQL.",
+    "skills": [
+      {"skill_id": 26, "level": "advanced"},
+      {"skill_id": 21, "level": "intermediate"},
+      {"skill_id": 22, "level": "intermediate"},
+      {"skill_id": 9, "level": "intermediate"},
+      {"skill_id": 113, "level": "intermediate"},
+      {"skill_id": 33, "level": "intermediate"},
+      {"skill_id": 14, "level": "intermediate"},
+      {"skill_id": 452, "level": "beginner"}
+    ]
+  },
+  {
+    "id": "devops",
+    "name": "DevOps engineer",
+    "description": "Automates infrastructure, delivery pipelines and monitoring.",
+    "skills": [
+      {"skill_id": 204, "level": "advanced"},
+      {"skill_id": 97, "level": "intermediate"},
+      {"skill_id": 13, "level": "advanced"},
+      {"skill_id": 88, "level": "intermediate"},
+      {"skill_id": 152, "level": "intermediate"},
+      {"skill_id": 17, "level": "intermediate"},
+      {"skill_id": 1183, "level": "intermediate"},
+      {"skill_id": 134, "level": "beginner"}
+    ]
+  },
+  {
+    "id": "ai-engineer",
+    "name": "AI engineer",
+    "description": "Builds LLM-powered features: prompts, retrieval, APIs and evaluation.",
+    "skills": [
+      {"skill_id": 75, "level": "advanced"},
+      {"skill_id": 559, "level": "intermediate"},
+      {"skill_id": 1574, "level": "intermediate"},
+      {"skill_id": 1319, "level": "intermediate"},
+      {"skill_id": 430, "level": "intermediate"},
+      {"skill_id": 612, "level": "beginner"},
+      {"skill_id": 1628, "level": "beginner"}
+    ]
+  },
+  {
+    "id": "qa-automation",
+    "name": "QA automation engineer",
+    "description": "Designs automated test suites for web apps and APIs.",
+    "skills": [
+      {"skill_id": 414, "level": "advanced"},
+      {"skill_id": 521, "level": "intermediate"},
+      {"skill_id": 74, "level": "intermediate"},
+      {"skill_id": 26, "level": "beginner"},
+      {"skill_id": 1183, "level": "beginner"}
+    ]
+  }
+]
