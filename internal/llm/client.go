@@ -143,13 +143,25 @@ func (c *Client) Complete(ctx context.Context, req Request) (string, error) {
 	if c.apiKey == "" {
 		return "", ErrNoAPIKey
 	}
-	body, err := json.Marshal(c.payload(req))
+	p := c.payload(req)
+	body, err := json.Marshal(p)
 	if err != nil {
 		return "", fmt.Errorf("llm: encode request: %w", err)
 	}
+	beta := p.Fallbacks != ""
 
 	for attempt := 0; ; attempt++ {
-		text, err := c.do(ctx, body)
+		text, err := c.do(ctx, body, beta)
+		if err != nil && beta && isBadRequest(err) {
+			// Some organizations are not enabled for the server-side
+			// fallback beta, which the API answers with a 400. Send the
+			// request once more without it before giving up.
+			p.Fallbacks, beta = "", false
+			if body, err = json.Marshal(p); err != nil {
+				return "", fmt.Errorf("llm: encode request: %w", err)
+			}
+			text, err = c.do(ctx, body, false)
+		}
 		if err == nil || attempt >= c.retries || !retryable(ctx, err) {
 			return text, err
 		}
@@ -163,6 +175,11 @@ func (c *Client) Complete(ctx context.Context, req Request) (string, error) {
 		case <-time.After(wait):
 		}
 	}
+}
+
+func isBadRequest(err error) bool {
+	apiErr, ok := errors.AsType[*APIError](err)
+	return ok && apiErr.StatusCode == http.StatusBadRequest
 }
 
 func retryable(ctx context.Context, err error) bool {
@@ -243,7 +260,7 @@ type errorBody struct {
 	RequestID string `json:"request_id"`
 }
 
-func (c *Client) do(ctx context.Context, body []byte) (string, error) {
+func (c *Client) do(ctx context.Context, body []byte, beta bool) (string, error) {
 	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, c.baseURL+"/v1/messages", bytes.NewReader(body))
 	if err != nil {
 		return "", fmt.Errorf("llm: build request: %w", err)
@@ -251,7 +268,7 @@ func (c *Client) do(ctx context.Context, body []byte) (string, error) {
 	httpReq.Header.Set("Content-Type", "application/json")
 	httpReq.Header.Set("x-api-key", c.apiKey)
 	httpReq.Header.Set("anthropic-version", apiVersion)
-	if supportsServerFallback(c.model) {
+	if beta {
 		httpReq.Header.Set("anthropic-beta", fallbackBeta)
 	}
 

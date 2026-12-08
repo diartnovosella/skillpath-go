@@ -132,11 +132,20 @@ func TestCompleteErrors(t *testing.T) {
 		},
 		{
 			name:      "4xx is not retried",
-			replies:   []reply{{status: 400, body: `{"error":{"type":"invalid_request_error","message":"bad"}}`}},
+			replies:   []reply{{status: 401, body: `{"error":{"type":"authentication_error","message":"invalid x-api-key"}}`}},
 			wantCalls: 1,
 			check: func(err error) bool {
 				apiErr, ok := errors.AsType[*llm.APIError](err)
-				return ok && apiErr.StatusCode == 400 && !apiErr.Temporary()
+				return ok && apiErr.StatusCode == 401 && !apiErr.Temporary()
+			},
+		},
+		{
+			name:      "400 is sent once more without the fallback beta",
+			replies:   []reply{{status: 400, body: `{"error":{"type":"invalid_request_error","message":"bad"}}`}},
+			wantCalls: 2,
+			check: func(err error) bool {
+				apiErr, ok := errors.AsType[*llm.APIError](err)
+				return ok && apiErr.StatusCode == 400 && apiErr.Message == "bad" && !apiErr.Temporary()
 			},
 		},
 		{

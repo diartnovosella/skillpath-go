@@ -153,10 +153,16 @@ func (a *Agent) fallback(op string, err error, text string) profile.Note {
 // reason turns an LLM error into a short explanation for the UI.
 func (a *Agent) reason(err error) string {
 	if apiErr, ok := errors.AsType[*llm.APIError](err); ok {
+		msg := fmt.Sprintf("LLM API error %d", apiErr.StatusCode)
 		if apiErr.Type != "" {
-			return fmt.Sprintf("LLM API error %d (%s)", apiErr.StatusCode, apiErr.Type)
+			msg += " (" + apiErr.Type + ")"
 		}
-		return fmt.Sprintf("LLM API error %d", apiErr.StatusCode)
+		// A 4xx says what is wrong with the request or the account (no
+		// credit, unknown model, ...), so show the API's own words.
+		if apiErr.StatusCode/100 == 4 && apiErr.Message != "" {
+			msg += ": " + shorten(apiErr.Message, 160)
+		}
+		return msg
 	}
 	switch {
 	case errors.Is(err, ErrForcedFailure):
@@ -230,4 +236,13 @@ func (a *Agent) names(ids []int) string {
 		out = append(out, a.graph.Name(id))
 	}
 	return strings.Join(out, ", ")
+}
+
+// shorten cuts s to at most n runes, ending with "…" when it was cut.
+func shorten(s string, n int) string {
+	r := []rune(s)
+	if len(r) <= n {
+		return s
+	}
+	return string(r[:n-1]) + "…"
 }
