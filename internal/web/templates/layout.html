@@ -48,7 +48,7 @@
 </body>
 </html>
 
-{{define "badge"}}{{if isLLM .}}<span class="badge badge-ai">Written by AI</span>{{else}}<span class="badge badge-rule">Rule-based fallback{{with .Reason}}: {{.}}{{end}}</span>{{end}}{{end}}
+{{define "badge"}}{{if not (isLLM .)}}<span class="badge badge-rule">Rule-based fallback{{with .Reason}}: {{.}}{{end}}</span>{{end}}{{end}}
 
 {{define "change"}}
 <section class="change" aria-live="polite">
