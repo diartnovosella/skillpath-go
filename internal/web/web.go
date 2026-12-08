@@ -15,11 +15,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/diartnovosella2/skillpath-go/internal/goal"
-	"github.com/diartnovosella2/skillpath-go/internal/planner"
-	"github.com/diartnovosella2/skillpath-go/internal/profile"
-	"github.com/diartnovosella2/skillpath-go/internal/service"
-	"github.com/diartnovosella2/skillpath-go/internal/store"
+	"github.com/diartnovosella/skillpath-go/internal/goal"
+	"github.com/diartnovosella/skillpath-go/internal/planner"
+	"github.com/diartnovosella/skillpath-go/internal/profile"
+	"github.com/diartnovosella/skillpath-go/internal/service"
+	"github.com/diartnovosella/skillpath-go/internal/store"
 )
 
 //go:embed templates/*.html

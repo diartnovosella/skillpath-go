@@ -12,13 +12,13 @@ import (
 	"testing"
 	"time"
 
-	skillpath "github.com/diartnovosella2/skillpath-go"
-	"github.com/diartnovosella2/skillpath-go/internal/agent"
-	"github.com/diartnovosella2/skillpath-go/internal/goal"
-	"github.com/diartnovosella2/skillpath-go/internal/graph"
-	"github.com/diartnovosella2/skillpath-go/internal/llm"
-	"github.com/diartnovosella2/skillpath-go/internal/planner"
-	"github.com/diartnovosella2/skillpath-go/internal/profile"
+	skillpath "github.com/diartnovosella/skillpath-go"
+	"github.com/diartnovosella/skillpath-go/internal/agent"
+	"github.com/diartnovosella/skillpath-go/internal/goal"
+	"github.com/diartnovosella/skillpath-go/internal/graph"
+	"github.com/diartnovosella/skillpath-go/internal/llm"
+	"github.com/diartnovosella/skillpath-go/internal/planner"
+	"github.com/diartnovosella/skillpath-go/internal/profile"
 )
 
 // Skill ids from skills.json used below.

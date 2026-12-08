@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/diartnovosella2/skillpath-go/internal/goal"
-	"github.com/diartnovosella2/skillpath-go/internal/llm"
-	"github.com/diartnovosella2/skillpath-go/internal/planner"
-	"github.com/diartnovosella2/skillpath-go/internal/profile"
+	"github.com/diartnovosella/skillpath-go/internal/goal"
+	"github.com/diartnovosella/skillpath-go/internal/llm"
+	"github.com/diartnovosella/skillpath-go/internal/planner"
+	"github.com/diartnovosella/skillpath-go/internal/profile"
 )
 
 // Draft is a profile proposed from a free-text bio and goal.

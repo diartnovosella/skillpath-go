@@ -6,10 +6,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/diartnovosella2/skillpath-go/internal/goal"
-	"github.com/diartnovosella2/skillpath-go/internal/graph"
-	"github.com/diartnovosella2/skillpath-go/internal/planner"
-	"github.com/diartnovosella2/skillpath-go/internal/profile"
+	"github.com/diartnovosella/skillpath-go/internal/goal"
+	"github.com/diartnovosella/skillpath-go/internal/graph"
+	"github.com/diartnovosella/skillpath-go/internal/planner"
+	"github.com/diartnovosella/skillpath-go/internal/profile"
 )
 
 func (s *Server) home(w http.ResponseWriter, r *http.Request) {

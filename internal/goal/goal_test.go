@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	skillpath "github.com/diartnovosella2/skillpath-go"
-	"github.com/diartnovosella2/skillpath-go/internal/goal"
-	"github.com/diartnovosella2/skillpath-go/internal/graph"
-	"github.com/diartnovosella2/skillpath-go/internal/planner"
+	skillpath "github.com/diartnovosella/skillpath-go"
+	"github.com/diartnovosella/skillpath-go/internal/goal"
+	"github.com/diartnovosella/skillpath-go/internal/graph"
+	"github.com/diartnovosella/skillpath-go/internal/planner"
 )
 
 func catalog(t *testing.T) (*goal.Catalog, *graph.Graph) {

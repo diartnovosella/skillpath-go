@@ -12,7 +12,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/diartnovosella2/skillpath-go/internal/profile"
+	"github.com/diartnovosella/skillpath-go/internal/profile"
 )
 
 // ErrNotFound is returned when no profile has the requested id.

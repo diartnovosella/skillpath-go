@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	skillpath "github.com/diartnovosella2/skillpath-go"
-	"github.com/diartnovosella2/skillpath-go/internal/graph"
+	skillpath "github.com/diartnovosella/skillpath-go"
+	"github.com/diartnovosella/skillpath-go/internal/graph"
 )
 
 func loadDefault(t *testing.T) *graph.Graph {

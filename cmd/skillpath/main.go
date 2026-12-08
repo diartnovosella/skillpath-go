@@ -24,14 +24,14 @@ import (
 	"syscall"
 	"time"
 
-	skillpath "github.com/diartnovosella2/skillpath-go"
-	"github.com/diartnovosella2/skillpath-go/internal/agent"
-	"github.com/diartnovosella2/skillpath-go/internal/goal"
-	"github.com/diartnovosella2/skillpath-go/internal/graph"
-	"github.com/diartnovosella2/skillpath-go/internal/llm"
-	"github.com/diartnovosella2/skillpath-go/internal/service"
-	"github.com/diartnovosella2/skillpath-go/internal/store"
-	"github.com/diartnovosella2/skillpath-go/internal/web"
+	skillpath "github.com/diartnovosella/skillpath-go"
+	"github.com/diartnovosella/skillpath-go/internal/agent"
+	"github.com/diartnovosella/skillpath-go/internal/goal"
+	"github.com/diartnovosella/skillpath-go/internal/graph"
+	"github.com/diartnovosella/skillpath-go/internal/llm"
+	"github.com/diartnovosella/skillpath-go/internal/service"
+	"github.com/diartnovosella/skillpath-go/internal/store"
+	"github.com/diartnovosella/skillpath-go/internal/web"
 )
 
 type config struct {
