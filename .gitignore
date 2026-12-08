@@ -1,0 +1,10 @@
+# runtime data written by the service
+/data/
+
+# local env files
+.env
+.env.*
+
+# build output
+/skillpath
+/bin/
