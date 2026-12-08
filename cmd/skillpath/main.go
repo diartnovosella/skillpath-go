@@ -6,6 +6,7 @@
 //	DATA_FILE          JSON store path (default "data/skillpath.json")
 //	ANTHROPIC_API_KEY  enables the LLM features (optional)
 //	ANTHROPIC_MODEL    model id (default "claude-opus-5-5")
+//	ANTHROPIC_BASE_URL API host (default "https://api.anthropic.com")
 //	LLM_TIMEOUT        timeout per agent call (default "20s")
 //	LLM_FORCE_FAIL     "1" starts with every LLM call failing (demo)
 package main
@@ -40,6 +41,7 @@ type config struct {
 	llmTimeout time.Duration
 	forceFail  bool
 	apiKey     string // from the environment only, never a flag
+	baseURL    string
 }
 
 func main() {
@@ -60,7 +62,7 @@ func loadConfig(args []string) (config, error) {
 	if err != nil {
 		return config{}, fmt.Errorf("LLM_TIMEOUT: %w", err)
 	}
-	cfg := config{apiKey: os.Getenv("ANTHROPIC_API_KEY")}
+	cfg := config{apiKey: os.Getenv("ANTHROPIC_API_KEY"), baseURL: envOr("ANTHROPIC_BASE_URL", llm.DefaultBaseURL)}
 	fs := flag.NewFlagSet("skillpath", flag.ContinueOnError)
 	fs.StringVar(&cfg.addr, "addr", envOr("ADDR", ":8080"), "listen address")
 	fs.StringVar(&cfg.dataFile, "data", envOr("DATA_FILE", "data/skillpath.json"), "path of the JSON store")
@@ -97,7 +99,7 @@ func run(cfg config, log *slog.Logger) error {
 		return err
 	}
 
-	client := llm.New(cfg.apiKey, llm.WithModel(cfg.model))
+	client := llm.New(cfg.apiKey, llm.WithModel(cfg.model), llm.WithBaseURL(cfg.baseURL))
 	ag := agent.New(client, g, goals,
 		agent.WithTimeout(cfg.llmTimeout),
 		agent.WithLogger(log),

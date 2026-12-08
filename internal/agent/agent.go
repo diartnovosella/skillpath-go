@@ -14,6 +14,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -170,11 +171,18 @@ func (a *Agent) reason(err error) string {
 		return "the model declined the request"
 	case errors.Is(err, llm.ErrTruncated), errors.Is(err, llm.ErrEmpty):
 		return "LLM answer was cut off or empty"
+	case isNetErr(err):
+		return "could not reach the LLM API"
 	case errors.Is(err, errInvalidOutput):
 		return strings.TrimPrefix(err.Error(), errInvalidOutput.Error()+": ")
 	default:
 		return "LLM call failed"
 	}
+}
+
+func isNetErr(err error) bool {
+	_, ok := errors.AsType[net.Error](err)
+	return ok
 }
 
 func llmNote(text string) profile.Note {

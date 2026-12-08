@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"log/slog"
+	"net"
 	"slices"
 	"strings"
 	"testing"
@@ -144,6 +145,16 @@ func TestDraftProfile(t *testing.T) {
 			llm:        fake("", &llm.APIError{StatusCode: 529, Type: "overloaded_error"}),
 			wantSource: profile.SourceFallback,
 			wantReason: "529 (overloaded_error)",
+			wantSkills: []int{php, laravel, mysql, docker},
+			wantLevel:  planner.Intermediate,
+			wantYears:  8,
+			wantGoal:   &goal.Goal{Kind: goal.KindRole, RoleID: "go-backend"},
+		},
+		{
+			name:       "unreachable API falls back",
+			llm:        fake("", &net.OpError{Op: "dial", Err: errors.New("connection refused")}),
+			wantSource: profile.SourceFallback,
+			wantReason: "could not reach",
 			wantSkills: []int{php, laravel, mysql, docker},
 			wantLevel:  planner.Intermediate,
 			wantYears:  8,

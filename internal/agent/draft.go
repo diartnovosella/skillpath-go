@@ -110,7 +110,7 @@ func (a *Agent) DraftProfile(ctx context.Context, bio, goalText string) (Draft, 
 				text = a.draftSummary(d)
 			}
 			if d.Dropped > 0 {
-				text += fmt.Sprintf(" (%d unknown skill ids from the LLM were dropped.)", d.Dropped)
+				text += fmt.Sprintf(" (Ignored %d skill id(s) the LLM returned that are not in the skill graph.)", d.Dropped)
 			}
 			return d, llmNote(text)
 		}

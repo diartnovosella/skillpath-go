@@ -76,7 +76,7 @@ main > section, main > .split, main > div { margin-bottom: 1.75rem; }
 .small { font-size: .9rem; }
 
 /* panels: the primary one carries the route colour on its edge */
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem 1.4rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem 1.4rem; overflow-x: auto; }
 .panel-primary { border-left: 6px solid var(--route); }
 .split { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
 
