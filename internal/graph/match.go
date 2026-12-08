@@ -15,6 +15,7 @@ var aliases = map[string]string{
 	"golang": "Golang", "go developer": "Golang", "go backend": "Golang",
 	"go engineer": "Golang", "learn go": "Golang", "in go": "Golang",
 	"with go": "Golang", "using go": "Golang", "go services": "Golang",
+	"go api": "Golang", "go apis": "Golang", "go microservices": "Golang",
 	"postgres": "PostgreSQL", "k8s": "Kubernetes", "node": "Node.js",
 	"nodejs": "Node.js", "react": "React.js", "reactjs": "React.js",
 	"vue": "Vue.js", "vuejs": "Vue.js", "nextjs": "Next.js", "nestjs": "Nest.js",

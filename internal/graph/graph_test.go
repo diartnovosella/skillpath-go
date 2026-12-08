@@ -122,6 +122,7 @@ func TestMatch(t *testing.T) {
 		{"aliases", "postgres on k8s with golang", []string{"PostgreSQL", "Kubernetes", "Golang"}},
 		{"plain go is ignored", "ready to go into management", nil},
 		{"go phrase", "I want to learn Go", []string{"Golang"}},
+		{"go api phrase", "a Go API on PostgreSQL", []string{"Golang", "PostgreSQL"}},
 		{"symbols", "C#, .NET and C++", []string{"C#", ".NET", "C++"}},
 		{"duplicates once", "Docker, docker, DOCKER", []string{"Docker"}},
 		{"nothing", "", nil},

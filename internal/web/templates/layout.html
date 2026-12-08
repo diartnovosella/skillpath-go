@@ -60,7 +60,7 @@
     {{with .Diff.Added}}<div><dt>Added</dt><dd>{{range $i, $s := .}}{{if $i}}, {{end}}{{$s.Name}}{{end}}</dd></div>{{end}}
     {{with .Diff.Removed}}<div><dt>Removed</dt><dd>{{range $i, $s := .}}{{if $i}}, {{end}}{{$s.Name}}{{end}}</dd></div>{{end}}
     <div><dt>Completed steps kept</dt><dd>{{.Diff.KeptDone}}</dd></div>
-    <div><dt>Next step</dt><dd>{{with .Diff.Next}}{{.Name}}{{else}}none, you are done{{end}}{{with .Diff.PrevNext}} (was {{.Name}}){{end}}</dd></div>
+    <div><dt>Next step</dt><dd>{{with .Diff.Next}}{{.Name}}{{else}}none, you are done{{end}}{{if .Diff.NextChanged}}{{with .Diff.PrevNext}} (was {{.Name}}){{end}}{{end}}</dd></div>
   </dl>
 </section>
 {{end}}

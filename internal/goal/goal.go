@@ -157,7 +157,7 @@ func (c *Catalog) Describe(gl Goal) string {
 		for _, id := range gl.SkillIDs {
 			names = append(names, c.graph.Name(id))
 		}
-		return fmt.Sprintf("Project: %s (%s)", gl.Text, strings.Join(names, ", "))
+		return fmt.Sprintf("Project: %s (%s)", shorten(gl.Text, 60), strings.Join(names, ", "))
 	}
 	return "No goal"
 }
@@ -182,4 +182,17 @@ func (c *Catalog) FromText(text string) (Goal, bool) {
 	default:
 		return Goal{Kind: KindProject, Text: strings.TrimSpace(text), SkillIDs: ids}, true
 	}
+}
+
+// shorten cuts s to at most n runes at a word boundary, adding an ellipsis.
+func shorten(s string, n int) string {
+	r := []rune(strings.TrimSpace(s))
+	if len(r) <= n {
+		return string(r)
+	}
+	cut := string(r[:n])
+	if i := strings.LastIndexByte(cut, ' '); i > n/2 {
+		cut = cut[:i]
+	}
+	return strings.TrimRight(cut, " ,.;") + "…"
 }

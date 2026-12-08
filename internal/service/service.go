@@ -277,7 +277,7 @@ func (s *Service) mutate(ctx context.Context, id, cause string, fn func(*profile
 				Cause: cause,
 				Diff:  d,
 				Explanation: profile.Note{
-					Text: agent.RuleExplain(cause, d), Source: profile.SourceFallback,
+					Text: agent.RuleExplain(d), Source: profile.SourceFallback,
 					Reason: "explanation not generated yet",
 				},
 			}

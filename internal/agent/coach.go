@@ -74,13 +74,13 @@ Next step before: %s. Next step now: %s.`,
 			return llmNote(text)
 		}
 	}
-	return a.fallback("explain_change", err, RuleExplain(cause, d))
+	return a.fallback("explain_change", err, RuleExplain(d))
 }
 
-// RuleExplain is the template explanation of a path change.
-func RuleExplain(cause string, d planner.Diff) string {
+// RuleExplain is the template explanation of a path change. The cause is
+// shown next to it, so it is not repeated here.
+func RuleExplain(d planner.Diff) string {
 	var parts []string
-	parts = append(parts, strings.TrimSuffix(cause, ".")+".")
 	if len(d.Added) > 0 {
 		parts = append(parts, "Added: "+stepNames(d.Added)+".")
 	}
@@ -96,10 +96,12 @@ func RuleExplain(cause string, d planner.Diff) string {
 	switch {
 	case d.Next == nil:
 		parts = append(parts, "Nothing left to learn for this goal.")
+	case d.NextChanged() && d.PrevNext != nil:
+		parts = append(parts, fmt.Sprintf("Next step is now %s, was %s.", d.Next.Name, d.PrevNext.Name))
 	case d.NextChanged():
-		parts = append(parts, fmt.Sprintf("Next step is now %s (was %s).", stepLabel(d.Next), stepLabel(d.PrevNext)))
+		parts = append(parts, fmt.Sprintf("Next step is now %s.", d.Next.Name))
 	default:
-		parts = append(parts, "Next step is still "+stepLabel(d.Next)+".")
+		parts = append(parts, "Next step is still "+d.Next.Name+".")
 	}
 	return strings.Join(parts, " ")
 }

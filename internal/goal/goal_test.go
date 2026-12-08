@@ -108,6 +108,10 @@ func TestDescribe(t *testing.T) {
 	if got := c.Describe(goal.Goal{Kind: goal.KindStack, SkillID: 52}); got != "New stack: Golang" {
 		t.Fatalf("Describe = %q", got)
 	}
+	long := goal.Goal{Kind: goal.KindProject, Text: "A booking app with a React front end and an API on PostgreSQL, deployed with Kubernetes", SkillIDs: []int{88}}
+	if got := c.Describe(long); got != "Project: A booking app with a React front end and an API on… (Kubernetes)" {
+		t.Fatalf("Describe(long project) = %q", got)
+	}
 	if got := c.Describe(goal.Goal{}); got != "No goal" {
 		t.Fatalf("Describe(empty) = %q", got)
 	}

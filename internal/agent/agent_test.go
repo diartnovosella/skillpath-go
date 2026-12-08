@@ -272,8 +272,8 @@ func TestExplainChange(t *testing.T) {
 		Next:     &planner.Step{SkillID: docker, Name: "Docker", To: planner.Intermediate},
 	}
 	note := newAgent(t, nil).ExplainChange(context.Background(), profile.Profile{}, "You changed your goal", d)
-	want := "You changed your goal. Added: Docker. Removed: PostgreSQL. Your 2 completed step(s) are kept. " +
-		"Next step is now Docker (to intermediate) (was PostgreSQL (to intermediate))."
+	want := "Added: Docker. Removed: PostgreSQL. Your 2 completed step(s) are kept. " +
+		"Next step is now Docker, was PostgreSQL."
 	if note.Source != profile.SourceFallback || note.Text != want {
 		t.Fatalf("ExplainChange =\n%q\nwant\n%q", note.Text, want)
 	}
