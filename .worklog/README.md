@@ -67,6 +67,18 @@ The first command should list the commits for that decision. The second should s
 - **Commits:** see `git log --grep="Decision: D2"`
 - **Looking back:**
 
+### D3. Parent skill = prerequisite, and knowing a child implies its parents
+
+- **When:** day 1
+- **Area:** data, domain
+- **Context:** `skills.json` is a tree (`parent_id`). The gap and the path need a rule for what the tree means.
+- **Options considered:** treat the tree as categories only; parent = prerequisite; hand-written prerequisite edges per skill.
+- **Choice:** parent = prerequisite (JavaScript before TypeScript before Angular). A goal skill pulls in its missing ancestors, and a skill you already have implies its ancestors up to intermediate (Laravel implies PHP).
+- **Why:** uses the graph as given, needs no extra data, and gives a natural ordering. Trade-off: a few parents are categories ("DevOps" above "Terraform"), so they show up as broad prerequisite steps.
+- **Agent's role:** the agent proposed the rule and the keyword matcher (longest name wins, word boundaries, a short alias list); I asked it to avoid matching the English word "go".
+- **Commits:** see `git log --grep="Decision: D3"`
+- **Looking back:**
+
 ## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
