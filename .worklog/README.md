@@ -51,7 +51,7 @@ The first command should list the commits for that decision. The second should s
 - **Options considered:** JSON API only (demo through curl); CLI; server-rendered UI with `html/template`; SPA on top of an API.
 - **Choice:** Go, with a server-rendered UI (`net/http` + `html/template` + embedded CSS, no JavaScript framework).
 - **Why:** a UI makes the five capabilities visible in a video; server rendering keeps everything in idiomatic Go with no frontend toolchain. Trade-off: full page reloads on every action.
-- **Agent's role:** I chose Go and the UI; the agent proposed the package layout in AGENTS.md, which I reviewed.
+- **Agent's role:** I chose Go and asked for a stdlib-first web UI; the agent proposed the package layout written down in AGENTS.md.
 - **Commits:** see `git log --grep="Decision: D1"`
 - **Looking back:**
 
@@ -63,7 +63,7 @@ The first command should list the commits for that decision. The second should s
 - **Options considered:** conventions only in CLAUDE.md; tool-neutral AGENTS.md with a one-line CLAUDE.md pointer; no agent file, prompts only.
 - **Choice:** AGENTS.md holds everything (layout, idioms, commands, failure policy, commit rules); CLAUDE.md only points to it.
 - **Why:** one source of truth that any agent can read; the failure policy is written down before the agent code exists.
-- **Agent's role:** the agent drafted AGENTS.md from my brief (gofmt, vet, table-driven tests, stdlib first, trailers, no AI attribution); I trimmed it.
+- **Agent's role:** the agent drafted AGENTS.md from my brief (gofmt, vet, table-driven tests, stdlib first, trailers, no AI attribution, LLM failure policy).
 - **Commits:** see `git log --grep="Decision: D2"`
 - **Looking back:**
 
@@ -75,7 +75,7 @@ The first command should list the commits for that decision. The second should s
 - **Options considered:** treat the tree as categories only; parent = prerequisite; hand-written prerequisite edges per skill.
 - **Choice:** parent = prerequisite (JavaScript before TypeScript before Angular). A goal skill pulls in its missing ancestors, and a skill you already have implies its ancestors up to intermediate (Laravel implies PHP).
 - **Why:** uses the graph as given, needs no extra data, and gives a natural ordering. Trade-off: a few parents are categories ("DevOps" above "Terraform"), so they show up as broad prerequisite steps.
-- **Agent's role:** the agent proposed the rule and the keyword matcher (longest name wins, word boundaries, a short alias list); I asked it to avoid matching the English word "go".
+- **Agent's role:** my brief set parent = prerequisite; the agent added the "child implies parent" rule and the keyword matcher (longest name wins, word boundaries, aliases, no match on the plain English word "go").
 - **Commits:** see `git log --grep="Decision: D3"`
 - **Looking back:**
 
@@ -87,7 +87,7 @@ The first command should list the commits for that decision. The second should s
 - **Options considered:** sort by depth only; full topological sort with a priority queue; "prerequisites first, then goal order" from one depth-first walk; rebuild the path from scratch on every change.
 - **Choice:** one walk over the goal targets (then user-added skills) that emits missing ancestors before each skill. Replanning merges the new path into the old one: done steps stay done (or stay as history), and a `Diff` lists added and removed steps and the old and new next step. Completing a step raises the profile level for that skill.
 - **Why:** the order follows the goal the user set and is always prerequisite-safe; the diff gives the progress check something concrete to show and explain. Hours are a simple estimate (12 h per level for root skills, 8 h for others, less for 5+ and 10+ years of experience).
-- **Agent's role:** the agent wrote the planner as pure functions with table-driven tests first; I checked the replan cases (new goal, completed skill dropping out of the gap, empty path).
+- **Agent's role:** my brief outlined gap, topological path and a replan diff; the agent wrote the planner as pure functions with table-driven tests (new goal, completed skill dropping out of the gap, empty path).
 - **Commits:** see `git log --grep="Decision: D4"`
 - **Looking back:**
 
@@ -99,7 +99,7 @@ The first command should list the commits for that decision. The second should s
 - **Options considered:** let the LLM invent role requirements on the fly; a fixed role catalog in code; an embedded `goals.json` validated against the graph at start-up.
 - **Choice:** `goals.json` (5 roles, each a list of skill + level) embedded with `go:embed`. A stack goal is any skill in the graph (target: advanced). A project goal is free text mapped to skills (by the agent, or by keyword match).
 - **Why:** role requirements stay reviewable data, the app refuses to start on a typo'd skill id, and the gap is deterministic for the same goal. Trade-off: only five roles.
-- **Agent's role:** the agent drafted the roles from the 100 skills in the graph; I picked which roles to include.
+- **Agent's role:** my brief named example roles (Go backend, full-stack TypeScript, DevOps, AI engineer); the agent picked the skills and levels for each from the graph and added a QA role.
 - **Commits:** see `git log --grep="Decision: D5"`
 - **Looking back:**
 
@@ -111,8 +111,20 @@ The first command should list the commits for that decision. The second should s
 - **Options considered:** SQLite (cgo `mattn/go-sqlite3` or pure-Go `modernc.org/sqlite`); PostgreSQL in Docker; in-memory only; one JSON file.
 - **Choice:** a `store.Store` interface with a JSON-file implementation: all profiles in memory behind a mutex, each write goes to a temp file, is synced, then renamed over the old one. `Update(id, fn)` does read-modify-write under the lock.
 - **Why:** no cgo, no extra module, no container; atomic rename means no torn files. `Update` prevents lost updates. Trade-off: the whole file is rewritten on every change, fine for a demo, not for many users. A SQL store could implement the same interface later.
-- **Agent's role:** the agent proposed SQLite first; I steered to stdlib-only and asked for the concurrency test.
+- **Agent's role:** my brief asked for stdlib only and a mutex + temp-file-and-rename store; the agent wrote it with `Update(fn)` and a concurrency test.
 - **Commits:** see `git log --grep="Decision: D6"`
+- **Looking back:**
+
+### D7. Own Messages API client over net/http instead of the Go SDK
+
+- **When:** day 1
+- **Area:** agent feature, dependencies
+- **Context:** the agent needs one kind of call: a prompt, maybe a JSON schema, get text back, with timeouts and clear errors.
+- **Options considered:** the official `anthropic-sdk-go`; a ~250-line client on `net/http`.
+- **Choice:** `internal/llm`: one `Complete(ctx, Request)` method, `x-api-key` from `ANTHROPIC_API_KEY`, structured output via `output_config.format`, effort `low`, server-side refusal fallback where the model supports it. One retry on 429/5xx/network errors (honouring `retry-after`, capped at 2 s); typed errors (`*APIError`, `ErrRefusal`, `ErrTruncated`, `ErrEmpty`, `ErrNoAPIKey`).
+- **Why:** keeps the module stdlib-only (D1), and writing the client shows the Go idioms judges score (context, `errors.Is`/`errors.AsType`, functional options). Trade-off: no streaming and we track API changes ourselves; the SDK would be the better choice for a bigger integration.
+- **Agent's role:** I asked for a small client without the SDK; the agent looked up the current request shape and model id, and tested every failure with `httptest` (no real key needed).
+- **Commits:** see `git log --grep="Decision: D7"`
 - **Looking back:**
 
 ## Anything else
